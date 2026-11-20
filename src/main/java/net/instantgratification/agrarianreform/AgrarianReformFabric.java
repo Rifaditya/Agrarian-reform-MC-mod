@@ -65,13 +65,12 @@ public class AgrarianReformFabric implements ModInitializer {
             SoundHelper.purgeEntity(entity.getId());
         });
 
-        // Reset transient debug mode on server starting
-        ServerLifecycleEvents.SERVER_STARTING.register(server -> {
-            server.getGameRules().set(AgrarianGameRules.DEBUG_MODE, false, server);
-        });
-
-        // Initialize/update active limits on server starting
+        // Initialize/update active limits and reset debug mode on server started
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            if (server.overworld() != null) {
+                server.getGameRules().set(AgrarianGameRules.DEBUG_MODE, false, server);
+            }
+
             // Reload config baseline template to fetch main-menu updates
             AgrarianConfig.load(FabricLoader.getInstance().getConfigDir());
             AgrarianCropRules.clearCropCache();
