@@ -62,9 +62,14 @@ public class AgrarianReformFabric implements ModInitializer {
 
         // Reset transient debug mode on server starting
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {
-            GameRules rules = server.getGameRules();
-            if (rules != null && AgrarianGameRules.DEBUG_MODE != null) {
-                rules.getRule(AgrarianGameRules.DEBUG_MODE).set(false, server);
+            if (server.getWorldData() != null) {
+                GameRules rules = server.getWorldData().getGameRules();
+                if (rules != null && AgrarianGameRules.DEBUG_MODE != null) {
+                    GameRules.BooleanValue rule = rules.getRule(AgrarianGameRules.DEBUG_MODE);
+                    if (rule != null) {
+                        rule.set(false, server);
+                    }
+                }
             }
         });
 
@@ -74,10 +79,10 @@ public class AgrarianReformFabric implements ModInitializer {
             AgrarianConfig.load(FabricLoader.getInstance().getConfigDir());
             AgrarianCropRules.clearCropCache();
 
-            GameRules rules = server.getGameRules();
+            GameRules rules = server.getWorldData() != null ? server.getWorldData().getGameRules() : server.getGameRules();
             
             // If the world is newly created (not initialized yet), apply the baseline config template directly to the active GameRules
-            if (!server.getWorldData().overworldData().isInitialized()) {
+            if (rules != null && server.getWorldData() != null && !server.getWorldData().overworldData().isInitialized()) {
                 rules.getRule(AgrarianGameRules.HYDRATION_SOURCE_RANGE).set(AgrarianConfig.get().hydrationSourceRange, server);
                 rules.getRule(AgrarianGameRules.HYDRATION_FLOWING_RANGE).set(AgrarianConfig.get().hydrationFlowingRange, server);
                 rules.getRule(AgrarianGameRules.RAIN_GROWTH_ACCELERATION).set(AgrarianConfig.get().rainGrowthAcceleration, server);
