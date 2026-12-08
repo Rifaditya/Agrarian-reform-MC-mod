@@ -1,21 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
-  <!-- VO: Agrarian Reform | Dasik Studio Vector Icon -->
+  <!-- VO: Agrarian Reform | Dasik Studio Keyword Icon -->
   <rect width="128" height="128" fill="#2A2C2E"/>
+  <rect x="7" y="7" width="114" height="114" rx="12" fill="none" stroke="#35383C" stroke-width="3"/>
   
-  <!-- Stylized symmetrical wheat stalk -->
-  <rect x="62" y="34" width="4" height="58" fill="#FFFFFF"/>
-  <!-- Paired wheat kernels (left and right chevrons) -->
-  <path d="M60 44 C50 42 44 35 45 26 C55 28 60 35 60 44 Z" fill="#FFFFFF"/>
-  <path d="M68 44 C78 42 84 35 83 26 C73 28 68 35 68 44 Z" fill="#FFFFFF"/>
-  <path d="M60 58 C48 56 42 49 43 40 C54 42 60 49 60 58 Z" fill="#FFFFFF"/>
-  <path d="M68 58 C80 56 86 49 85 40 C74 42 68 49 68 58 Z" fill="#FFFFFF"/>
-  <path d="M60 72 C48 70 42 63 43 54 C54 56 60 63 60 72 Z" fill="#FFFFFF"/>
-  <path d="M68 72 C80 70 86 63 85 54 C74 56 68 63 68 72 Z" fill="#FFFFFF"/>
-  <!-- Tip grain -->
-  <path d="M64 16 C69 22 69 30 64 34 C59 30 59 22 64 16 Z" fill="#FFFFFF"/>
-  <!-- Farmland furrow tiers -->
-  <rect x="20" y="92" width="88" height="7" rx="2" fill="#FFFFFF"/>
-  <rect x="28" y="103" width="72" height="7" rx="2" fill="#A7AFB9"/>
-
+  <!-- Collection prefix pill -->
+  <rect x="34" y="18" width="60" height="22" rx="4" fill="#E6E9EE"/>
+  <text x="64" y="34" text-anchor="middle" font-family="'Segoe UI', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="14" letter-spacing="1.5" fill="#2A2C2E">VO:</text>
+  <text x="64" y="87" text-anchor="middle" font-family="'Segoe UI', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="-0.8" fill="#FFFFFF">AGRA</text>
+  <rect x="26" y="108" width="76" height="3.5" rx="1.5" fill="#A7AFB9" opacity="0.6"/>
 </svg>
