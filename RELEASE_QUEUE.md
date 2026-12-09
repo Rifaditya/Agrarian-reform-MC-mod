@@ -1,5 +1,6 @@
 # 📋 Agrarian Reform Release Queue & Backlog (MC 1.21.11)
 
+- [ ] **`1.0.6+1.21.11`** (2026-12-10) - Replace O(n^2) Codec.unboundedMap in ContinuumData with O(n) packed codec and legacy migration [BL-AR-013].
 - [ ] **`1.0.5+1.21.11`** (2026-10-30) - Multi-era bytecode parity alignment and mixin injector cleanliness [BL-AR-009].
 - [SUPERSEDED] **`1.0.4+1.21.11`** (2026-10-25) - Migrate client config GUI to UniversalConfigScreen with Ko-fi & Discord support buttons and singleplayer GameRule sync.
 - [SUPERSEDED] **`1.0.3+1.21.11`** (2026-10-18) - Fixes FarmlandBlockMixin fallOn MixinApplyError during client bootstrap.

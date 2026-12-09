@@ -2,15 +2,23 @@
 
 package net.instantgratification.agrarianreform.continuum;
 
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.DynamicOps;
+import com.mojang.serialization.MapLike;
+import com.mojang.serialization.RecordBuilder;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 import net.instantgratification.agrarianreform.AgrarianReformFabric;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
+import java.util.stream.LongStream;
 
 /**
  * ContinuumData: The Persistent Memory (MC 1.21.11)
@@ -23,27 +31,67 @@ import java.util.Map;
 public class ContinuumData extends SavedData {
 
     public static final String DATA_KEY = AgrarianReformFabric.MOD_ID + "_continuum";
+    private static final String ENTRIES_KEY = "entries";
+
+    public static final Codec<ContinuumData> CODEC = new Codec<>() {
+        @Override
+        public <T> DataResult<Pair<ContinuumData, T>> decode(DynamicOps<T> ops, T input) {
+            if (input == null) {
+                return DataResult.success(Pair.of(new ContinuumData(), null));
+            }
+
+            Optional<MapLike<T>> mapOpt = ops.getMap(input).result();
+            if (mapOpt.isPresent()) {
+                MapLike<T> map = mapOpt.get();
+                T entriesTag = map.get(ENTRIES_KEY);
+                if (entriesTag != null) {
+                    Optional<LongStream> packedOpt = ops.getLongStream(entriesTag).result();
+                    if (packedOpt.isPresent()) {
+                        return DataResult.success(Pair.of(fromPackedArray(packedOpt.get().toArray()), input));
+                    }
+                }
+
+                // O(n) legacy migration from Codec.unboundedMap(STRING, LONG) without Object2ObjectArrayMap
+                Map<Long, Long> migrated = new HashMap<>();
+                map.entries().forEach(entry -> {
+                    Optional<String> keyOpt = ops.getStringValue(entry.getFirst()).result();
+                    Optional<Number> valOpt = ops.getNumberValue(entry.getSecond()).result();
+                    if (keyOpt.isPresent() && valOpt.isPresent()) {
+                        try {
+                            migrated.put(Long.parseLong(keyOpt.get()), valOpt.get().longValue());
+                        } catch (NumberFormatException ignored) {
+                            // Skip invalid legacy keys
+                        }
+                    }
+                });
+                ContinuumData data = new ContinuumData(migrated, true);
+                if (!migrated.isEmpty()) {
+                    data.setDirty();
+                }
+                return DataResult.success(Pair.of(data, input));
+            }
+
+            Optional<LongStream> directOpt = ops.getLongStream(input).result();
+            if (directOpt.isPresent()) {
+                return DataResult.success(Pair.of(fromPackedArray(directOpt.get().toArray()), input));
+            }
+
+            return DataResult.error(() -> "Expected ContinuumData map or packed long stream");
+        }
+
+        @Override
+        public <T> DataResult<T> encode(ContinuumData data, DynamicOps<T> ops, T prefix) {
+            long[] packed = data.toPackedArray();
+            RecordBuilder<T> builder = ops.mapBuilder();
+            builder.add(ENTRIES_KEY, ops.createLongList(Arrays.stream(packed)));
+            return builder.build(prefix);
+        }
+    };
 
     public static final SavedDataType<ContinuumData> TYPE = new SavedDataType<>(
             DATA_KEY,
             ContinuumData::create,
-            Codec.unboundedMap(Codec.STRING, Codec.LONG).xmap(
-                    encodedMap -> {
-                        Map<Long, Long> times = new HashMap<>();
-                        encodedMap.forEach((k, v) -> {
-                            try {
-                                times.put(Long.parseLong(k), v);
-                            } catch (NumberFormatException e) {
-                                // Skip invalid keys
-                            }
-                        });
-                        return new ContinuumData(times);
-                    },
-                    data -> {
-                        Map<String, Long> encodedMap = new HashMap<>();
-                        data.getChunkUnloadTimes().forEach((k, v) -> encodedMap.put(k.toString(), v));
-                        return encodedMap;
-                    }),
+            CODEC,
             DataFixTypes.SAVED_DATA_MAP_DATA
     );
 
@@ -52,11 +100,37 @@ public class ContinuumData extends SavedData {
     private final Map<Long, Long> chunkUnloadTimes;
 
     public ContinuumData() {
-        this(new HashMap<>());
+        this(new HashMap<>(), true);
     }
 
     public ContinuumData(Map<Long, Long> times) {
-        this.chunkUnloadTimes = new HashMap<>(times);
+        this(new HashMap<>(times), true);
+    }
+
+    private ContinuumData(Map<Long, Long> times, boolean wrapDirectly) {
+        this.chunkUnloadTimes = wrapDirectly ? times : new HashMap<>(times);
+    }
+
+    public static ContinuumData fromPackedArray(long[] packed) {
+        if (packed == null || packed.length < 2) {
+            return new ContinuumData();
+        }
+        int pairs = packed.length / 2;
+        Map<Long, Long> times = new HashMap<>(Math.max(16, (int) (pairs / 0.75f) + 1));
+        for (int i = 0; i + 1 < packed.length; i += 2) {
+            times.put(packed[i], packed[i + 1]);
+        }
+        return new ContinuumData(times, true);
+    }
+
+    public long[] toPackedArray() {
+        long[] packed = new long[this.chunkUnloadTimes.size() * 2];
+        int idx = 0;
+        for (Map.Entry<Long, Long> entry : this.chunkUnloadTimes.entrySet()) {
+            packed[idx++] = entry.getKey();
+            packed[idx++] = entry.getValue();
+        }
+        return packed;
     }
 
     public static ContinuumData create() {

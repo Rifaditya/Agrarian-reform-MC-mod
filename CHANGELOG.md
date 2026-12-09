@@ -1,5 +1,12 @@
 # Changelog - MC 1.21.11
 
+## [1.0.6+1.21.11] - 2026-12-10
+
+### Fixed
+- **Continuum World-Load Stall (`ContinuumData`)** *(Reported by @humidityorder on GitHub Issue #3)*: Replaced quadratic O(n²) `Codec.unboundedMap` persistence in `ContinuumData` with a linear O(n) packed long-array codec (`entries`) plus an O(n) legacy NBT map migration path, eliminating multi-minute world-load freezes on large saves.
+
+---
+
 ## [1.0.5+1.21.11] - 2026-10-30
 
 ### Fixed
