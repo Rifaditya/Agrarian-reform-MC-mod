@@ -4,6 +4,7 @@ This file tracks which built versions (from `/Archive/builds/`) have been upload
 
 ## 🚀 Published & Backlog Queue
 
+- [ ] **`2.2.30+26.2`** (2026-12-10) - Replace O(n^2) Codec.unboundedMap in ContinuumData with O(n) packed codec and legacy migration [BL-AR-013].
 - [ ] **`2.2.29+26.2`** (2026-10-30) - Purge redundant @Unique annotations on injector methods across all mixin classes [BL-AR-009].
 - [SUPERSEDED] **`2.2.28+26.2`** (2026-10-25) - Migrate client config GUI to UniversalConfigScreen with Ko-fi & Discord support buttons and singleplayer GameRule sync.
 - [SUPERSEDED] **`2.2.27+26.2`** (2026-10-13) - Startup reflection guard removal, thread-safe config synchronization, and 5-pillar verification suite.
