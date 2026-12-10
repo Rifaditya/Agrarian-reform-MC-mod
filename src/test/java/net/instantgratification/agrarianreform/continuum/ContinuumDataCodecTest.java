@@ -1,5 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | DSRL v1.0
-
 package net.instantgratification.agrarianreform.continuum;
 
 import com.mojang.serialization.JsonOps;

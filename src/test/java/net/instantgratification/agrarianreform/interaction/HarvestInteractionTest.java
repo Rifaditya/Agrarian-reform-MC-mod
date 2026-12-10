@@ -1,5 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
-
 package net.instantgratification.agrarianreform.interaction;
 
 import net.instantgratification.agrarianreform.util.SoundHelper;
