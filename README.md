@@ -7,7 +7,7 @@
 [![Requires Fabric API](https://img.shields.io/badge/Requires-Fabric_API-blue?style=for-the-badge&logo=fabric)](https://modrinth.com/mod/fabric-api)
 [![Requires Dasik Library](https://img.shields.io/badge/Requires-Dasik_Library-purple?style=for-the-badge)](https://modrinth.com/mod/dasik-library)
 ![Language Java 25](https://img.shields.io/badge/Language-Java_25-orange?style=for-the-badge&logo=java)
-![License GPLv3](https://img.shields.io/badge/License-GPLv3-green?style=for-the-badge)
+[![License DSRL v1.0](https://img.shields.io/badge/License-DSRL_v1.0-green?style=for-the-badge)](https://rifaditya.github.io/DSRL/license.html)
 ![Minecraft 26.2+](https://img.shields.io/badge/Minecraft-26.2+-brightgreen?style=for-the-badge)
 
 </div>
@@ -122,6 +122,6 @@ If you enjoy **Agrarian Reform** and the **Vanilla Outsider** philosophy, consid
 | :--- | :--- |
 | **Creator** | **Dasik** (Rifaditya) |
 | **Collection** | Vanilla Outsider |
-| **License** | GNU GPLv3 |
+| **License** | [DSRL v1.0](https://rifaditya.github.io/DSRL/license.html) |
 
 Developed as part of the **Vanilla Outsider Collection**. Licensed under the **GNU General Public License v3.0**.

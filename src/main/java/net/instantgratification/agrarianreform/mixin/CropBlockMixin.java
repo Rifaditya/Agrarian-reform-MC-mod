@@ -1,5 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
-
 package net.instantgratification.agrarianreform.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
