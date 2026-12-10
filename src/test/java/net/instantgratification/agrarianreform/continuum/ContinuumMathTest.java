@@ -1,5 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
-
 package net.instantgratification.agrarianreform.continuum;
 
 import org.junit.jupiter.api.DisplayName;
