@@ -1,5 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
-
 package net.instantgratification.agrarianreform.util;
 
 import it.unimi.dsi.fastutil.ints.Int2LongMap;
