@@ -72,11 +72,7 @@ Following the **Automated GameTest Verification Law**, headless test suites are 
 
 ## 🔒 필수 단일 행 라이선스 헤더
 
-All Java source files must include the standard single-line copyright header:
-
-```java
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
-```
+Java source files omit per-file line-1 headers; licensing is declared in the root `LICENSE` file and mod manifests (**DSRL v1.0**).
 
 ---
 
