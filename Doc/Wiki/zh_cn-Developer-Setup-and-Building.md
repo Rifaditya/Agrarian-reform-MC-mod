@@ -70,7 +70,7 @@ Following the **Automated GameTest Verification Law**, headless test suites are 
 
 ---
 
-## 🔒 强制单行开源协议头
+## 🔒 源码授权规范
 
 Java source files omit per-file line-1 headers; licensing is declared in the root `LICENSE` file and mod manifests (**DSRL v1.0**).
 
