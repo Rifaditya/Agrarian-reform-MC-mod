@@ -22,6 +22,11 @@ public class AgrarianTags {
             ResourceLocation.fromNamespaceAndPath("agrarian_reform", "soft_step_boots")
     );
 
+    public static final TagKey<Item> GRASS_SEED_BLACKLIST = TagKey.create(
+            Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath("agrarian_reform", "grass_seed_blacklist")
+    );
+
     public static final TagKey<Item> CONVENTIONAL_SOFT_BOOTS = TagKey.create(
             Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath("c", "boots/soft")

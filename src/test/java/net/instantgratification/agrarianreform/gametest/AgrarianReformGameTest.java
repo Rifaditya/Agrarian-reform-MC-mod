@@ -1,19 +1,33 @@
 package net.instantgratification.agrarianreform.gametest;
 
 import net.instantgratification.agrarianreform.continuum.ContinuumData;
+import net.instantgratification.agrarianreform.util.AgrarianTags;
 import net.instantgratification.agrarianreform.util.GrowthHelper;
+import net.instantgratification.agrarianreform.util.SeedConversionHelper;
 import net.minecraft.SharedConstants;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -143,5 +157,85 @@ public class AgrarianReformGameTest {
             multiSeedCount = Math.max(0, multiSeedCount - 1);
             assertEquals(2, multiSeedCount, "Multi-seed drop (3) must leave 2 surplus seeds after replant");
         }
+    }
+
+    @Test
+    @DisplayName("Pillar 4: Submerged Dirt Guard Blocks Grass Conversion Without Consuming Seed")
+    void testSubmergedDirtGuardAndBlacklist() throws IOException {
+        assertEquals("agrarian_reform:grass_seed_blacklist", AgrarianTags.GRASS_SEED_BLACKLIST.location().toString());
+
+        String tagPath = "data/agrarian_reform/tags/item/grass_seed_blacklist.json";
+        try (InputStream in = AgrarianReformGameTest.class.getClassLoader().getResourceAsStream(tagPath)) {
+            assertNotNull(in, "Missing bundled blacklist tag JSON at " + tagPath);
+            String json = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+            assertTrue(json.contains("\"replace\": false"), "Blacklist tag must not replace existing entries");
+            assertTrue(json.contains("\"farmersdelight:rice\""), "Blacklist tag must include farmersdelight:rice");
+            assertTrue(json.contains("\"required\": false"), "Modded rice entry must be optional");
+        }
+
+        BlockPos dirtPos = new BlockPos(0, 64, 0);
+        BlockGetter dryWorld = fluidWorld(Map.of());
+        BlockGetter waterAbove = fluidWorld(Map.of(dirtPos.above(), Fluids.WATER.defaultFluidState()));
+        BlockGetter lavaAbove = fluidWorld(Map.of(dirtPos.above(), Fluids.LAVA.defaultFluidState()));
+        BlockGetter waterNorth = fluidWorld(Map.of(dirtPos.north(), Fluids.WATER.defaultFluidState()));
+        BlockGetter fluidAtPos = fluidWorld(Map.of(dirtPos, Fluids.WATER.defaultFluidState()));
+
+        assertFalse(SeedConversionHelper.isSubmergedForGrassGrowth(dryWorld, dirtPos, Direction.UP));
+        assertFalse(SeedConversionHelper.isSubmergedForGrassGrowth(dryWorld, dirtPos, Direction.NORTH));
+        assertTrue(SeedConversionHelper.isSubmergedForGrassGrowth(waterAbove, dirtPos, Direction.UP));
+        assertTrue(SeedConversionHelper.isSubmergedForGrassGrowth(waterAbove, dirtPos, Direction.NORTH));
+        assertTrue(SeedConversionHelper.isSubmergedForGrassGrowth(lavaAbove, dirtPos, Direction.UP));
+        assertFalse(SeedConversionHelper.isSubmergedForGrassGrowth(waterNorth, dirtPos, Direction.UP),
+                "Dry riverbank top face must stay eligible for grass conversion");
+        assertTrue(SeedConversionHelper.isSubmergedForGrassGrowth(waterNorth, dirtPos, Direction.NORTH),
+                "Submerged side face must block grass conversion");
+        assertTrue(SeedConversionHelper.isSubmergedForGrassGrowth(fluidAtPos, dirtPos, Direction.UP));
+        assertFalse(SeedConversionHelper.isSubmergedForGrassGrowth(null, dirtPos, Direction.UP));
+
+        // Seed eligibility truth table (chicken food vs blacklist)
+        assertTrue(SeedConversionHelper.isEligibleSeed(true, false));
+        assertFalse(SeedConversionHelper.isEligibleSeed(true, true));
+        assertFalse(SeedConversionHelper.isEligibleSeed(false, false));
+        assertFalse(SeedConversionHelper.isEligibleSeed(false, true));
+        assertFalse(SeedConversionHelper.isEligibleGrassSeed(null));
+        assertFalse(SeedConversionHelper.isEligibleGrassSeed(ItemStack.EMPTY));
+
+        assertFalse(SeedConversionHelper.canConvertDirtToGrass(
+                Blocks.DIRT.defaultBlockState(), ItemStack.EMPTY, dryWorld, dirtPos, Direction.UP));
+        assertFalse(SeedConversionHelper.canConvertDirtToGrass(
+                Blocks.STONE.defaultBlockState(), ItemStack.EMPTY, dryWorld, dirtPos, Direction.UP));
+        assertFalse(SeedConversionHelper.canConvertDirtToGrass(
+                Blocks.DIRT.defaultBlockState(), ItemStack.EMPTY, waterAbove, dirtPos, Direction.UP));
+        assertFalse(SeedConversionHelper.canConvertDirtToGrass(
+                Blocks.DIRT.defaultBlockState(), ItemStack.EMPTY, dryWorld, dirtPos, Direction.DOWN));
+    }
+
+    private static BlockGetter fluidWorld(Map<BlockPos, FluidState> fluids) {
+        return new BlockGetter() {
+            @Override
+            public BlockEntity getBlockEntity(BlockPos pos) {
+                return null;
+            }
+
+            @Override
+            public BlockState getBlockState(BlockPos pos) {
+                return Blocks.AIR.defaultBlockState();
+            }
+
+            @Override
+            public FluidState getFluidState(BlockPos pos) {
+                return fluids.getOrDefault(pos, Fluids.EMPTY.defaultFluidState());
+            }
+
+            @Override
+            public int getHeight() {
+                return 384;
+            }
+
+            @Override
+            public int getMinBuildHeight() {
+                return -64;
+            }
+        };
     }
 }
