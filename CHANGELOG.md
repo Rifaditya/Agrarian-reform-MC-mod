@@ -1,5 +1,15 @@
 # Changelog - MC 1.21.11
 
+## [1.0.7+1.21.11] - 2026-12-19
+
+### Fixed
+- **Submerged Dirt Grass Conversion** *(Reported by @ZachHung on GitHub Issue #2)*: Guarded the seed-to-grass interaction so dirt blocks submerged under fluid (or clicked on a submerged face) pass the interaction cleanly instead of consuming seeds and converting to grass, allowing water crops like Farmer's Delight rice to plant normally.
+
+### Added
+- **Seed Blacklist Tag (`#agrarian_reform:grass_seed_blacklist`)**: Added an optional data-driven item tag (`data/agrarian_reform/tags/item/grass_seed_blacklist.json`) pre-populated optionally with `farmersdelight:rice` so modpacks and datapacks can exclude additional items from dirt-to-grass conversion.
+
+---
+
 ## [1.0.6+1.21.11] - 2026-12-10
 
 ### Fixed
