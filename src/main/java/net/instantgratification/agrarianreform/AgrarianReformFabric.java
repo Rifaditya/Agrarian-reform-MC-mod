@@ -10,6 +10,7 @@ import net.instantgratification.agrarianreform.config.AgrarianConfig;
 import net.instantgratification.agrarianreform.continuum.ContinuumManager;
 import net.instantgratification.agrarianreform.registry.AgrarianCropRules;
 import net.instantgratification.agrarianreform.util.AgrarianTags;
+import net.instantgratification.agrarianreform.util.SeedConversionHelper;
 import net.instantgratification.agrarianreform.util.SoundHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -120,7 +121,7 @@ public class AgrarianReformFabric implements ModInitializer {
                 return InteractionResult.PASS;
             }
 
-            if (hand == InteractionHand.OFF_HAND && agrarianreform$isChickenFood(player.getMainHandItem())) {
+            if (hand == InteractionHand.OFF_HAND && SeedConversionHelper.isEligibleGrassSeed(player.getMainHandItem())) {
                 return InteractionResult.PASS;
             }
 
@@ -130,13 +131,9 @@ public class AgrarianReformFabric implements ModInitializer {
 
             BlockPos pos = hitResult.getBlockPos();
             BlockState state = level.getBlockState(pos);
-
-            if (!state.is(Blocks.DIRT)) {
-                return InteractionResult.PASS;
-            }
-
             ItemStack stack = player.getItemInHand(hand);
-            if (!agrarianreform$isChickenFood(stack)) {
+
+            if (!SeedConversionHelper.canConvertDirtToGrass(state, stack, level, pos, hitResult.getDirection())) {
                 return InteractionResult.PASS;
             }
 
