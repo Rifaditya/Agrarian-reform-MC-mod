@@ -6,14 +6,17 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.MapLike;
 import com.mojang.serialization.RecordBuilder;
+import it.unimi.dsi.fastutil.longs.Long2LongMap;
+import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 import net.instantgratification.agrarianreform.AgrarianReformFabric;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.LongStream;
@@ -28,6 +31,7 @@ import java.util.stream.LongStream;
  */
 public class ContinuumData extends SavedData {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(ContinuumData.class);
     public static final String DATA_KEY = AgrarianReformFabric.MOD_ID + "_continuum";
     private static final String ENTRIES_KEY = "entries";
 
@@ -50,7 +54,7 @@ public class ContinuumData extends SavedData {
                 }
 
                 // O(n) legacy migration from Codec.unboundedMap(STRING, LONG) without Object2ObjectArrayMap
-                Map<Long, Long> migrated = new HashMap<>();
+                Long2LongOpenHashMap migrated = newMap(16);
                 map.entries().forEach(entry -> {
                     Optional<String> keyOpt = ops.getStringValue(entry.getFirst()).result();
                     Optional<Number> valOpt = ops.getNumberValue(entry.getSecond()).result();
@@ -93,28 +97,56 @@ public class ContinuumData extends SavedData {
             DataFixTypes.SAVED_DATA_MAP_DATA
     );
 
-    public static final long MAX_UNLOAD_AGE_TICKS = 20L * 60 * 60 * 24 * 30; // 30 game days (51,840,000 ticks)
+    /** Maximum chunk unload age before pruning: 72 real hours (216 Minecraft days = 5,184,000 ticks at 20 TPS). */
+    public static final long MAX_UNLOAD_AGE_TICKS = 20L * 60L * 60L * 72L; // 5,184,000 ticks
+    /** Hard cap on tracked unloaded chunks to prevent exploration/pregen bloat even in early worlds. */
+    public static final int MAX_TRACKED_CHUNKS = 50_000;
 
-    private final Map<Long, Long> chunkUnloadTimes;
+    private final Long2LongOpenHashMap chunkUnloadTimes;
+
+    private static Long2LongOpenHashMap newMap(int expected) {
+        Long2LongOpenHashMap map = new Long2LongOpenHashMap(Math.max(16, expected));
+        map.defaultReturnValue(-1L);
+        return map;
+    }
+
+    private static Long2LongOpenHashMap copyIntoFastMap(Map<Long, Long> times) {
+        if (times == null || times.isEmpty()) {
+            return newMap(16);
+        }
+        Long2LongOpenHashMap copy = newMap(times.size());
+        if (times instanceof Long2LongOpenHashMap fast) {
+            copy.putAll(fast);
+        } else {
+            copy.putAll(times);
+        }
+        return copy;
+    }
 
     public ContinuumData() {
-        this(new HashMap<>(), true);
+        this(newMap(16), true);
     }
 
     public ContinuumData(Map<Long, Long> times) {
-        this(new HashMap<>(times), true);
+        this(copyIntoFastMap(times), true);
     }
 
-    private ContinuumData(Map<Long, Long> times, boolean wrapDirectly) {
-        this.chunkUnloadTimes = wrapDirectly ? times : new HashMap<>(times);
+    private ContinuumData(Long2LongOpenHashMap times, boolean wrapDirectly) {
+        this.chunkUnloadTimes = wrapDirectly ? times : copyIntoFastMap(times);
     }
 
     public static ContinuumData fromPackedArray(long[] packed) {
-        if (packed == null || packed.length < 2) {
+        if (packed == null || packed.length == 0) {
+            return new ContinuumData();
+        }
+        if ((packed.length & 1) != 0) {
+            LOGGER.warn("ContinuumData packed entries array has odd length ({}); ignoring trailing value.", packed.length);
+        }
+        if (packed.length < 2) {
             return new ContinuumData();
         }
         int pairs = packed.length / 2;
-        Map<Long, Long> times = new HashMap<>(Math.max(16, (int) (pairs / 0.75f) + 1));
+        Long2LongOpenHashMap times = newMap(pairs);
         for (int i = 0; i + 1 < packed.length; i += 2) {
             times.put(packed[i], packed[i + 1]);
         }
@@ -124,9 +156,11 @@ public class ContinuumData extends SavedData {
     public long[] toPackedArray() {
         long[] packed = new long[this.chunkUnloadTimes.size() * 2];
         int idx = 0;
-        for (Map.Entry<Long, Long> entry : this.chunkUnloadTimes.entrySet()) {
-            packed[idx++] = entry.getKey();
-            packed[idx++] = entry.getValue();
+        var iter = this.chunkUnloadTimes.long2LongEntrySet().fastIterator();
+        while (iter.hasNext()) {
+            Long2LongMap.Entry entry = iter.next();
+            packed[idx++] = entry.getLongKey();
+            packed[idx++] = entry.getLongValue();
         }
         return packed;
     }
@@ -149,22 +183,65 @@ public class ContinuumData extends SavedData {
     }
 
     public void remove(final ChunkPos pos) {
-        if (this.chunkUnloadTimes.remove(pos.toLong()) != null) {
+        int sizeBefore = this.chunkUnloadTimes.size();
+        this.chunkUnloadTimes.remove(pos.toLong());
+        if (this.chunkUnloadTimes.size() < sizeBefore) {
             this.setDirty();
         }
     }
 
     public void pruneStaleEntries(long currentGametime) {
-        if (currentGametime <= MAX_UNLOAD_AGE_TICKS) {
-            return;
+        boolean changed = false;
+
+        // 1. Time-based stale eviction (skip when world is younger than MAX_UNLOAD_AGE_TICKS to prevent underflow)
+        if (currentGametime > MAX_UNLOAD_AGE_TICKS) {
+            long cutoff = currentGametime - MAX_UNLOAD_AGE_TICKS;
+            if (cutoff > 0) {
+                changed |= this.chunkUnloadTimes.long2LongEntrySet().removeIf(entry -> entry.getLongValue() < cutoff);
+            }
         }
-        long cutoff = currentGametime - MAX_UNLOAD_AGE_TICKS;
-        if (cutoff <= 0) {
-            return;
+
+        // 2. Hard cap eviction (always runs, even in early worlds, keeping the newest entries)
+        if (this.chunkUnloadTimes.size() > MAX_TRACKED_CHUNKS) {
+            changed |= evictOldestToCap(MAX_TRACKED_CHUNKS);
         }
-        boolean changed = this.chunkUnloadTimes.values().removeIf(time -> time < cutoff);
+
         if (changed) {
             this.setDirty();
         }
+    }
+
+    private boolean evictOldestToCap(int maxEntries) {
+        int size = this.chunkUnloadTimes.size();
+        if (size <= maxEntries) {
+            return false;
+        }
+        if (maxEntries <= 0) {
+            this.chunkUnloadTimes.clear();
+            return true;
+        }
+        long[] timestamps = new long[size];
+        int idx = 0;
+        var iter = this.chunkUnloadTimes.long2LongEntrySet().fastIterator();
+        while (iter.hasNext()) {
+            timestamps[idx++] = iter.next().getLongValue();
+        }
+        Arrays.sort(timestamps);
+
+        long capCutoff = timestamps[size - maxEntries];
+        boolean changed = this.chunkUnloadTimes.long2LongEntrySet().removeIf(entry -> entry.getLongValue() < capCutoff);
+
+        int excess = this.chunkUnloadTimes.size() - maxEntries;
+        if (excess > 0) {
+            var tieIter = this.chunkUnloadTimes.long2LongEntrySet().fastIterator();
+            while (tieIter.hasNext() && excess > 0) {
+                if (tieIter.next().getLongValue() == capCutoff) {
+                    tieIter.remove();
+                    excess--;
+                    changed = true;
+                }
+            }
+        }
+        return changed;
     }
 }

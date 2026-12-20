@@ -67,7 +67,7 @@ public class ContinuumDataCodecTest {
     }
 
     @Test
-    @DisplayName("Odd-Length Packed Array Guard Never Throws")
+    @DisplayName("Odd-Length Packed Array Guard Warns, Preserves Valid Pairs & Handles Length 1")
     void testCorruptOddPackedArrayGuard() {
         CompoundTag corrupt = new CompoundTag();
         corrupt.put("entries", new LongArrayTag(new long[]{111L, 222L, 999L}));
@@ -75,6 +75,12 @@ public class ContinuumDataCodecTest {
         ContinuumData decoded = ContinuumData.CODEC.parse(NbtOps.INSTANCE, corrupt).getOrThrow();
         assertEquals(1, decoded.getChunkUnloadTimes().size());
         assertEquals(222L, decoded.getChunkUnloadTimes().get(111L));
+
+        ContinuumData single = ContinuumData.fromPackedArray(new long[]{999L});
+        assertTrue(single.getChunkUnloadTimes().isEmpty());
+
+        ContinuumData empty = ContinuumData.fromPackedArray(null);
+        assertTrue(empty.getChunkUnloadTimes().isEmpty());
     }
 
     @Test
@@ -92,10 +98,13 @@ public class ContinuumDataCodecTest {
 
         long t0 = System.nanoTime();
         Tag packedNbt = ContinuumData.CODEC.encodeStart(NbtOps.INSTANCE, large).getOrThrow();
+        long tDecode = System.nanoTime();
         ContinuumData decodedPacked = ContinuumData.CODEC.parse(NbtOps.INSTANCE, packedNbt).getOrThrow();
+        long decodeMs = (System.nanoTime() - tDecode) / 1_000_000L;
         long packedMs = (System.nanoTime() - t0) / 1_000_000L;
 
         assertEquals(count, decodedPacked.getChunkUnloadTimes().size());
+        assertTrue(decodeMs < 500L, "100k packed decode took " + decodeMs + " ms (must stay O(n) < 500 ms)");
         assertTrue(packedMs < 2000L, "100k packed encode+decode took " + packedMs + " ms (must stay O(n) < 2000 ms)");
 
         long t1 = System.nanoTime();
