@@ -55,7 +55,7 @@ Following the **Automated GameTest Verification Law**, headless test suites are 
 1. **`ContinuumMathTest.java`**:
    * Asserts offline time delta scaling across standard and modded growth curves.
    * Asserts frozen multiplier ($-1 \to \text{effectiveDelta} = 0$).
-   * Asserts 30-day stale timestamp pruning ceiling ($51,840,000\text{ ticks}$).
+   * Asserts 72-real-hour stale timestamp pruning ceiling ($5,184,000\text{ ticks}$ / 216 MC days) and 50,000-chunk cap.
    * Asserts concentric Chebyshev hydration ring geometries ($r = \max(|dx|, |dz|)$).
 2. **`AgrarianConfigTest.java`**:
    * Asserts default configuration schema invariants and version stability.
