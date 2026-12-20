@@ -1,5 +1,14 @@
 # Changelog - MC 1.20.1
 
+## [1.0.6+1.20.1] - 2026-12-20
+
+### Fixed
+- **Continuum Retention Window** *(Follow-up to GitHub Issue #3, reported by @humidityorder)*: Corrected the stale-chunk retention window from 30 real days (720 real hours) to 72 real hours (216 Minecraft days / 5,184,000 ticks) so abandoned unloaded chunks actually prune in survival worlds.
+
+### Changed
+- **Bounded Chunk Tracking & Lower Memory Usage**: Added a 50,000-entry hard cap with oldest-first eviction (preserving the newest unloaded farm chunks even during early-world chunk pregeneration) and switched internal ContinuumData storage to fastutil Long2LongOpenHashMap to cut boxed heap overhead.
+
+---
 ## [1.0.5+1.20.1] - 2026-12-19
 
 ### Fixed
