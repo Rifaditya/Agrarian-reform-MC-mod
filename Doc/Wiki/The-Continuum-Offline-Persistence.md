@@ -14,7 +14,7 @@
 | **Saved Data ID** | `agrarian_reform_continuum` (Dimension-scoped `SavedDataType`) |
 | **Update Budget**| `CROPS_PER_TICK = 5` (Global queue throttled) |
 | **Palette Pre-Filter**| `section.hasOnlyAir()` & `section.maybeHas(AgrarianCropRules::isCropBlock)` |
-| **Stale Timestamp Ceiling**| 30 Real Days ($51,840,000\text{ ticks}$) auto-pruned on save |
+| **Stale Timestamp Ceiling**| 72 Real Hours / 216 MC Days ($5,184,000\text{ ticks}$) + $50,000$-chunk cap auto-pruned on save |
 | **Supported Plants**| Universal Crops, Sugar Cane, Cactus, Nether Wart, Cocoa, Vines, Saplings, Sweet Berries |
 
 ---
@@ -98,12 +98,12 @@ Rather than traversing every 3D block coordinate in loaded chunks ($16 \times 16
 2. `section.maybeHas(AgrarianCropRules::isCropBlock)`: Queries the sub-chunk's palette array directly. If no crop blocks exist in the palette, the entire 4,096-block volume is skipped immediately.
 This rejects **85% to 95%** of non-agricultural sub-chunk sections with zero voxel iteration overhead.
 
-### 2. 30-Day Stale Timestamp Pruning
-To prevent unbounded growth of `ContinuumData` in massive, long-running multiplayer worlds where players explore millions of chunks, `ContinuumData` enforces a 30-day retention ceiling:
+### 2. 72-Real-Hour Stale Timestamp Pruning & 50,000-Chunk Cap
+To prevent unbounded growth of `ContinuumData` in massive, long-running multiplayer worlds where players explore millions of chunks, `ContinuumData` enforces a 72-real-hour (216 Minecraft day) retention ceiling plus a hard 50,000-entry oldest-first cap:
 
-$$\text{Max Timestamp Age} = 30\text{ days} \times 86,400\text{ s/day} \times 20\text{ ticks/s} = 51,840,000\text{ ticks}$$
+$$\text{Max Timestamp Age} = 72\text{ hours} \times 3,600\text{ s/hr} \times 20\text{ ticks/s} = 5,184,000\text{ ticks}$$
 
-During periodic autosaves (`ServerLifecycleEvents.BEFORE_SAVE`), entries older than 30 real-time days are automatically pruned from memory and storage.
+During periodic autosaves (`ServerLifecycleEvents.BEFORE_SAVE`), entries older than 72 real hours are pruned (once world time exceeds the ceiling), and if more than 50,000 chunks remain tracked (even on day 1), the oldest timestamps are evicted first.
 
 ---
 

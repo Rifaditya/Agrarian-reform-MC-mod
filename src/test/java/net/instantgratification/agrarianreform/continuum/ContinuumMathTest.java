@@ -44,21 +44,23 @@ public class ContinuumMathTest {
     }
 
     @Test
-    @DisplayName("Stale Timestamp Pruning 30-Day Ceiling Calculation")
+    @DisplayName("Stale Timestamp Pruning 72-Real-Hour Ceiling Calculation")
     void testStaleTimestampPruningCeiling() {
         long ticksPerSecond = 20L;
-        long secondsPerDay = 86400L;
-        long daysThreshold = 30L;
-        long expectedMaxAgeTicks = daysThreshold * secondsPerDay * ticksPerSecond; // 51,840,000 ticks
+        long secondsPerHour = 3600L;
+        long hoursThreshold = 72L;
+        long expectedMaxAgeTicks = hoursThreshold * secondsPerHour * ticksPerSecond; // 5,184,000 ticks (216 MC days)
 
-        assertEquals(51840000L, expectedMaxAgeTicks);
+        assertEquals(5_184_000L, expectedMaxAgeTicks);
+        assertEquals(expectedMaxAgeTicks, ContinuumData.MAX_UNLOAD_AGE_TICKS);
+        assertEquals(216L * 24_000L, ContinuumData.MAX_UNLOAD_AGE_TICKS);
 
-        long currentGameTime = 100_000_000L;
+        long currentGameTime = 10_000_000L;
         long freshTimestamp = currentGameTime - 1000L;
-        long staleTimestamp = currentGameTime - (expectedMaxAgeTicks + 1L);
+        long staleTimestamp = currentGameTime - (ContinuumData.MAX_UNLOAD_AGE_TICKS + 1L);
 
-        assertTrue((currentGameTime - freshTimestamp) <= expectedMaxAgeTicks, "Fresh timestamp must not be pruned");
-        assertTrue((currentGameTime - staleTimestamp) > expectedMaxAgeTicks, "Stale timestamp must be pruned");
+        assertTrue((currentGameTime - freshTimestamp) <= ContinuumData.MAX_UNLOAD_AGE_TICKS, "Fresh timestamp must not be pruned");
+        assertTrue((currentGameTime - staleTimestamp) > ContinuumData.MAX_UNLOAD_AGE_TICKS, "Stale timestamp must be pruned");
     }
 
     @Test
