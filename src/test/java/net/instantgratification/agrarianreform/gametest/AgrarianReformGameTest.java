@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * AgrarianReformGameTest: Pillar 4 Headless Multi-Tick World Simulation Suite (MC 1.21.1)
  *
  * Simulates multi-tick world lifecycle scenarios:
- * - Chunk unload at tick 1000, catch-up delta calculation at tick 25000, and 30-day stale pruning at tick 60,000,000.
+ * - Chunk unload at tick 1000, catch-up delta calculation at tick 25000, and 72-real-hour stale pruning at tick 60,000,000.
  * - Sugar cane column height capping at 3 blocks across offline catch-up ticks.
  * - Single-seed and multi-seed drop consumption on right-click crop replant.
  */
@@ -65,7 +65,7 @@ public class AgrarianReformGameTest {
     }
 
     @Test
-    @DisplayName("Pillar 4: Multi-Tick Continuum Chunk Unload, Catch-Up Delta & 30-Day Stale Pruning")
+    @DisplayName("Pillar 4: Multi-Tick Continuum Chunk Unload, Catch-Up Delta & 72-Hour Stale Pruning")
     void testMultiTickContinuumLifecycle() {
         ContinuumData data = ContinuumData.create();
         ChunkPos activeFarmChunk = new ChunkPos(10, -5);
@@ -95,11 +95,11 @@ public class AgrarianReformGameTest {
         int stagesToGrow = (int) (effectiveDelta / averageTicksPerStage);
         assertTrue(stagesToGrow >= 3, "24,000 ticks must advance hydrated crop by at least 3 stages");
 
-        // Tick 60,000,000 (> 30 game days = 51,840,000 ticks): Server save prunes abandonedChunk
+        // Tick 60,000,000 (> 72 real hours = 5,184,000 ticks): Server save prunes abandonedChunk
         long futureSaveTick = 60_000_000L;
         data.pruneStaleEntries(futureSaveTick);
         assertEquals(-1L, data.getUnloadTime(abandonedChunk),
-                "Chunk unloaded >30 game days ago must be pruned at tick 60,000,000");
+                "Chunk unloaded >72 real hours ago must be pruned at tick 60,000,000");
     }
 
     @Test
