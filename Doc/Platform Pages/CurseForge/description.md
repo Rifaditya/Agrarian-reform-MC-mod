@@ -2,159 +2,126 @@
   <a href="https://discord.gg/EV99bgAFqb"><img src="https://img.shields.io/badge/Discord-Join_Community-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Join Discord"></a>
   <a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api"><img src="https://img.shields.io/badge/Requires-Fabric_API-blue?style=for-the-badge&amp;logo=fabric" alt="Requires Fabric API"></a>
   <a href="https://www.curseforge.com/minecraft/mc-mods/dasik-libary"><img src="https://img.shields.io/badge/Requires-Dasik_Library-purple?style=for-the-badge" alt="Requires Dasik Library"></a>
-  <img src="https://img.shields.io/badge/Environment-Client_&amp;_Server-success?style=for-the-badge" alt="Client &amp; Server">
-  <img src="https://img.shields.io/badge/Language-Java_25-orange?style=for-the-badge&amp;logo=java" alt="Java 25">
-  <img src="https://img.shields.io/badge/License-DSRL_v1.0-green?style=for-the-badge" alt="License DSRL v1.0">
-  <img src="https://img.shields.io/badge/Minecraft-26.1+-brightgreen?style=for-the-badge" alt="Minecraft 26.1+">
+  <img src="https://img.shields.io/badge/Environment-Server_&amp;_Client-success?style=for-the-badge" alt="Server &amp; Client">
+  <img src="https://img.shields.io/badge/Language-Java_17_to_25-orange?style=for-the-badge&amp;logo=java" alt="Java 17 to 25">
+  <a href="https://rifaditya.github.io/DSRL/license.html"><img src="https://img.shields.io/badge/License-DSRL_v1.0-green?style=for-the-badge" alt="License DSRL v1.0"></a>
+  <img src="https://img.shields.io/badge/Minecraft-1.20.1_to_26.3-brightgreen?style=for-the-badge" alt="Minecraft 1.20.1 to 26.3">
 </p>
-<h2>🌾 Agrarian Reform</h2>
-<blockquote><p><strong>"Farming that honors the rhythm of the soil."</strong></p></blockquote>
+<h2>Agrarian Reform</h2>
+<blockquote><p><strong>"Farming overhaul with right-click harvesting, expanded hydration, trample protection, and offline crop catch-up."</strong></p></blockquote>
+<p>Vanilla Minecraft farming relies on fixed 4-block irrigation boxes, breaking crops just to replant them, accidental soil trampling, and frozen growth whenever chunks unload.</p>
+<p><strong>Agrarian Reform</strong> expands agriculture cleanly without adding custom blocks or items: right-click mature crops to harvest and replant, hydrate larger fields from still sources or flowing streams, protect farmland with soft-step boots or trample rules, bone-meal desert/nether flora, grow grass from seeds on dirt, and catch up unloaded fields using <strong>The Continuum</strong> offline chunk simulation.</p>
+<p>Part of the <strong>Vanilla Outsider Collection</strong> — mods that refine vanilla mechanics.</p>
+<blockquote><p><strong>1 Jar 1 Version Policy &amp; Dependencies:</strong> - <strong>1 Jar 1 Version Policy:</strong> I build <strong>1 dedicated JAR for each Minecraft version</strong> (<code>1.20.1</code>, <code>1.21.1</code>, <code>1.21.11</code>, <code>26.1.2</code>, <code>26.2</code>, <code>26.3</code>). Download the build matching your Minecraft installation. - <strong>Required Dependencies:</strong> Requires <strong><a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api">Fabric API</a></strong> and <strong><a href="https://www.curseforge.com/minecraft/mc-mods/dasik-libary">Dasik Library</a></strong> (<code>&gt;=1.1.0</code> / <code>&gt;=1.3.0</code> on <code>1.20.1</code>–<code>1.21.11</code>, <code>&gt;=1.11.0</code> on <code>26.x</code>). - <strong>Dedicated Server Ready:</strong> Server-side compatible (<code>vanilla</code> clients can connect and harvest normally without downloading Agrarian Reform).</p></blockquote>
 <hr>
-<h2>📖 Introduction</h2>
-<p>In vanilla Minecraft, farming quickly devolves into tedious busywork: breaking crops leaves empty holes in your fields, water source mechanics force rigid, ugly 9x9 irrigation grids, accidental jumps turn rich tilled soil into useless dirt, and crops instantly stop growing the moment you log off or walk a few chunks away.</p>
-<p><strong>Agrarian Reform</strong> completely revitalizes Minecraft's agriculture under the <strong>Vanilla Outsider</strong> philosophy. It introduces fluid right-click harvesting and instant replanting, realistic expanded hydrological irrigation, natural polyculture biodiversity growth bonuses, trample protection with soft-step boots, universal bone-meal support for wild flora, seed-to-grass soil cultivation, and <strong>The Continuum</strong>—an intelligent offline persistence engine that simulates crop growth while you sleep or explore far-off dimensions.</p>
-<blockquote><p><strong>1 Jar 1 Version Policy:</strong> I build <strong>1 dedicated JAR for each Minecraft version</strong> (e.g. MC 26.3, MC 26.2, MC 26.1.2). Please download the exact build that matches your Minecraft installation. <strong>Dependency Callout:</strong> * Requires both <strong>Fabric API</strong> AND <strong>Dasik Library</strong> (<code>v1.8.15+</code>). * <strong>Dedicated Server Ready:</strong> Both client and server compatible. Vanilla clients can join servers running Agrarian Reform with zero client mods required!</p></blockquote>
-<p>Part of the <strong>Vanilla Outsider Collection</strong> — mods that deepen vanilla immersion through native gameplay loops.</p>
-<hr>
-<h2>✨ Features</h2>
-<h3>🌾 Right-Click Quick Harvest &amp; Fluid Replanting</h3>
+<h2>Features</h2>
+<h3>Right-Click Quick Harvest &amp; Replanting</h3>
 <ul>
-  <li><strong>One-Click Replanting:</strong> Right-click any fully mature crop (Wheat, Carrots, Potatoes, Beetroot, Nether Wart, Cocoa, Torchflowers, Pitcher Plants) to instantly harvest drops and replant the seed at age 0 in a single fluid gesture.</li>
-  <li><strong>Main-Hand Debounce:</strong> Equipped with anti-double-click protection to prevent accidental duplicate harvests or unintended seed placement.</li>
-  <li><strong>Fortune &amp; Tool Synergy:</strong> If harvesting with a tool or hoe in hand, drops correctly calculate Fortune enchantments without consuming tool durability.</li>
-  <li><strong>Sugar Cane Harvesting:</strong> Right-clicking a tall sugar cane column cleanly harvests the upper blocks above the base without uprooting the bottom cane.</li>
+  <li><strong>One-Click Harvesting:</strong> Right-click mature crops (Wheat, Carrots, Potatoes, Beetroot, Nether Wart, Cocoa, age-based bush crops excluding stems, and upper Sugar Cane columns) to drop harvest items and reset crop age to <code>0</code>.</li>
+  <li><strong>Main-Hand Debounce &amp; Tool Fortune:</strong> Prevents duplicate clicks and calculates Fortune enchantments (<code>Block.getDrops</code>) without consuming tool durability.</li>
+  <li><strong>Sugar Cane Harvesting:</strong> Right-clicking a tall Sugar Cane stalk harvests upper blocks cleanly while leaving the base block planted.</li>
 </ul>
-<h3>💧 Hydro-Dynamics &amp; Capillary Irrigation</h3>
+<h3>Extended Hydration &amp; Capillary Action</h3>
 <ul>
-  <li><strong>Chebyshev Ring Irrigation:</strong> Expands the effective irrigation range of still water source blocks from vanilla's cramped 4 blocks to a spacious <strong>8 blocks</strong> by default (<code>agrarian_reform:hydration_source_range</code>), allowing expansive pastoral landscape farms (up to a 17x17 plot per water source).</li>
-  <li><strong>Flowing Water Capillary Action:</strong> Flowing water provides up to <strong>4 blocks</strong> of capillary hydration (<code>agrarian_reform:hydration_flowing_range</code>), making natural streams and hillside canals viable for authentic terrace farming.</li>
-  <li><strong>Permanent Wet Farmland Toggle:</strong> Force all farmland to maintain moisture level 7 without needing water blocks nearby (<code>agrarian_reform:always_wet_farmland</code>).</li>
-  <li><strong>Pure Water Filter:</strong> Optionally restrict hydration strictly to pure water blocks (<code>agrarian_reform:pure_water_hydration_only</code>).</li>
+  <li><strong>Still Source Radius:</strong> Expands farmland hydration from vanilla's <code>4</code>-block box to <code>8</code> blocks by default (<code>agrarian_reform:hydration_source_range</code>).</li>
+  <li><strong>Flowing Water Capillary Range:</strong> Flowing streams hydrate farmland up to <code>4</code> blocks away by default (<code>agrarian_reform:hydration_flowing_range</code>).</li>
+  <li><strong>Moisture &amp; Water Filters:</strong> Toggle permanent moisture (<code>always_wet_farmland</code>) or strict vanilla water checks (<code>pure_water_hydration_only</code>).</li>
 </ul>
-<h3>🍃 Polyculture &amp; Biodiversity Growth Bonuses</h3>
+<h3>Polyculture, Rain Acceleration &amp; Feedback</h3>
 <ul>
-  <li><strong>Ecosystem Vitality:</strong> Planting diverse crops adjacently grants a <strong>+10% growth probability bonus</strong> (<code>agrarian_reform:growth_biodiversity_bonus</code>), encouraging natural mixed kitchen gardens and companion planting over industrial monoculture grids.</li>
-  <li><strong>Rain Growth Acceleration:</strong> Crops exposed to open sky during rainstorms receive extra growth stages per random tick (<code>agrarian_reform:rain_growth_acceleration</code>).</li>
-  <li><strong>Ambient Feedback:</strong> Emits gentle green sparkle particles when crops advance a growth stage (<code>agrarian_reform:ambient_vitality_particles</code>) and subtle rustle audio when brushing through mature crops (<code>agrarian_reform:ambient_crop_rustle</code>).</li>
+  <li><strong>Biodiversity Bonus:</strong> Mixed adjacent crop types add a <code>+10%</code> (<code>+0.10f</code>) growth probability boost (<code>growth_biodiversity_bonus</code>).</li>
+  <li><strong>Rain Spurt:</strong> Sky-exposed crops gain bonus growth acceleration during rain (<code>rain_growth_acceleration</code>).</li>
+  <li><strong>Particles &amp; Audio:</strong> Subtle vitality particles (<code>ambient_vitality_particles</code>) and rustling sounds (<code>ambient_crop_rustle</code>) when enabled.</li>
 </ul>
-<h3>🛡️ Soil Resilience, Soft-Step &amp; Trample Protection</h3>
+<h3>Soft-Step Boots &amp; Farmland Trample Protection</h3>
 <ul>
-  <li><strong>Soft-Step Boots:</strong> Wearing leather boots, boots tagged <code>#agrarian_reform:soft_step_boots</code> / <code>#c:boots/soft</code>, or boots enchanted with Feather Falling naturally protects farmland from being trampled on fall impact.</li>
-  <li><strong>Trample Immunity Guard:</strong> Configurable complete immunity against farmland destruction from player jumps, sprint-slides, and falling entities (<code>agrarian_reform:total_trample_immunity</code>).</li>
-  <li><strong>Targeted Protection:</strong> Restrict trample immunity to players and tamed pets while leaving wild mobs subject to soil damage (<code>agrarian_reform:trample_immunity_players_only</code>).</li>
+  <li><strong>Soft-Step Protection:</strong> Leather boots, boots in <code>#agrarian_reform:soft_step_boots</code> or <code>#c:boots/soft</code>, and <strong>Feather Falling</strong> boots avoid trampling tilled soil.</li>
+  <li><strong>Trample Rules:</strong> Configure full trample immunity (<code>total_trample_immunity</code>) or limit immunity strictly to players and pets (<code>trample_immunity_players_only</code>).</li>
 </ul>
-<h3>⏳ The Continuum: Offline Growth Persistence</h3>
+<h3>The Continuum: Offline Chunk Catch-Up</h3>
 <ul>
-  <li><strong>Time-Aware Simulation:</strong> Calculates the exact offline time delta when a world or chunk reloads, advancing crops through their growth stages according to natural tick probabilities. Your fields flourish even while you explore dimensions or sleep in real life!</li>
-  <li><strong>Throttled Batch Processing:</strong> Processes catch-up growth in small, lag-free micro-batches (5 crops per tick) to ensure smooth performance without server hitching.</li>
-  <li><strong>Universal Flora Support:</strong> Simulates standard crops, sugar cane, cactus, nether wart, cocoa, sweet berry bushes, vines, and saplings.</li>
+  <li><strong>Time-Delta Catch-Up:</strong> When unloaded chunks reload, <code>ContinuumManager</code> calculates elapsed time and advances eligible plants (standard crops, Sugar Cane, Cactus, Nether Wart, Cocoa, Sweet Berries, Vines, and Saplings).</li>
+  <li><strong>Throttled Processing:</strong> Processes offline catch-up in throttled batches (<code>5</code> crops per tick) to limit tick spikes on chunk load.</li>
 </ul>
-<h3>🦴 Universal Bone-Meal Cultivation</h3>
+<h3>Universal Bone Meal, Seeds-to-Grass &amp; Per-Crop Rules</h3>
 <ul>
-  <li>Accelerates growth on non-natively bonemealable flora (Cactus, Sugar Cane, Nether Wart, Cocoa, Vines) using standard bone-meal item interactions (<code>agrarian_reform:universal_bonemeal</code>).</li>
+  <li><strong>Universal Bone Meal:</strong> Enables bone-meal growth on Cactus, Sugar Cane, Nether Wart, Cocoa, and Vines (<code>universal_bonemeal</code>).</li>
+  <li><strong>Seeds Grow Grass:</strong> Right-clicking dirt with <code>#minecraft:chicken_food</code> seeds consumes a seed to turn dirt into a Grass Block (<code>seeds_grow_grass</code>).</li>
+  <li><strong>Dynamic Per-Crop GameRules:</strong> Automatically registers <code>agrarian_reform:growth_&lt;namespace&gt;_&lt;path&gt;</code> GameRules across registered blocks (<code>0</code> inherits global, <code>100</code> = <code>1x</code>, <code>-1</code> freezes growth), alongside <code>global_growth_multiplier</code>.</li>
 </ul>
-<h3>🌱 Seed-to-Grass Soil Cultivation</h3>
+<h3>Compatibility &amp; Client Configuration</h3>
 <ul>
-  <li>Right-clicking dirt blocks with chicken-food seeds consumes a seed and converts the dirt into a lush Grass Block with plant growth effects (<code>agrarian_reform:seeds_grow_grass</code>).</li>
-</ul>
-<h3>⚙️ Dynamic Per-Crop Growth Controls</h3>
-<ul>
-  <li><strong>Dynamic Crop Discovery:</strong> Automatically scans the block registry and registers dynamic per-crop GameRules (<code>agrarian_reform:growth_<namespace>_<path></code>), giving you granular speed multipliers per plant species (0 = inherit global, 100 = 1x vanilla, 200 = 2x, -1 = frozen / 0%).</li>
-  <li><strong>Global Multiplier:</strong> Scale all agricultural growth worldwide with a single GameRule (<code>agrarian_reform:global_growth_multiplier</code>).</li>
-</ul>
-<h3>🧩 Compatibility &amp; HUD Integration</h3>
-<ul>
-  <li><strong>100% Server-Side Compatible:</strong> Fully functional on dedicated servers; connecting vanilla clients experience smooth harvesting, irrigation, and visuals without needing any client mods.</li>
-  <li><strong>ModMenu &amp; YACL / Cloth Config:</strong> In-game graphical configuration screen in singleplayer to easily customize baseline templates for new worlds.</li>
-  <li><strong>WTHIT / Jade Compatibility:</strong> Displays accurate growth percentages and moisture states in third-party tooltips.</li>
+  <li><strong>Server-Side Compatible:</strong> Full server-side mechanics work for connecting <code>vanilla</code> clients.</li>
+  <li><strong>Optional Client GUI:</strong> Newer builds integrate <strong>ModMenu + YACL v3</strong> (powered by Dasik Library's <code>UniversalConfigScreen</code>) in singleplayer to edit config defaults. <em>(Note: Agrarian Reform does not include Jade/WTHIT tooltip plugins or Cloth Config hooks.)</em></li>
 </ul>
 <hr>
-<h2>📊 Quick Reference &amp; Mechanics Matrix</h2>
+<h2>Quick Reference Matrix</h2>
 <table>
   <thead>
     <tr>
-      <th>Feature Dimension</th>
+      <th>Gameplay Feature</th>
       <th>Vanilla Minecraft</th>
       <th>Agrarian Reform</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>Harvest Workflow</strong></td>
-      <td>Break block &rarr; collect drops &rarr; re-select seed &rarr; replant</td>
-      <td><strong>Right-click mature crop</strong>: instant drops &amp; auto-replant</td>
+      <td><strong>Harvesting</strong></td>
+      <td>Break crop &amp; manually replant</td>
+      <td>Right-click mature crop to harvest and replant</td>
     </tr>
     <tr>
-      <td><strong>Water Source Irrigation</strong></td>
-      <td>4-block radius only (rigid 9x9 box)</td>
-      <td><strong>8-block radius</strong> (Configurable Chebyshev rings, up to 17x17)</td>
+      <td><strong>Still Water Hydration</strong></td>
+      <td><code>4</code>-block Chebyshev box</td>
+      <td><code>8</code>-block radius default (configurable)</td>
     </tr>
     <tr>
-      <td><strong>Flowing Water Irrigation</strong></td>
-      <td>0 blocks (Must be still source)</td>
-      <td><strong>4-block capillary action</strong> (Streams and canals hydrate soil)</td>
+      <td><strong>Flowing Water Hydration</strong></td>
+      <td><code>0</code> blocks</td>
+      <td><code>4</code>-block capillary range default</td>
     </tr>
     <tr>
-      <td><strong>Monoculture vs Polyculture</strong></td>
-      <td>No growth difference</td>
-      <td><strong>+10% growth speed bonus</strong> for companion mixed plantings</td>
+      <td><strong>Companion Planting</strong></td>
+      <td>No effect</td>
+      <td><code>+10%</code> growth boost (<code>growth_biodiversity_bonus</code>)</td>
     </tr>
     <tr>
-      <td><strong>Farmland Trampling</strong></td>
-      <td>Instantly breaks into dirt on jump</td>
-      <td><strong>Soft-step boots</strong> (Leather/Feather Falling) &amp; configurable immunity</td>
+      <td><strong>Trample Protection</strong></td>
+      <td>Breaks soil on jump</td>
+      <td>Leather, Feather Falling, <code>#c:boots/soft</code>, or trample rules</td>
     </tr>
     <tr>
-      <td><strong>Offline Crop Growth</strong></td>
-      <td>Completely frozen when unloaded</td>
-      <td><strong>The Continuum simulation</strong> catches up throttled on chunk reload</td>
+      <td><strong>Offline Crop Catch-Up</strong></td>
+      <td>Paused when chunk unloads</td>
+      <td>Throttled catch-up on chunk load (<code>5</code> crops/tick)</td>
     </tr>
     <tr>
-      <td><strong>Bone-Meal Support</strong></td>
-      <td>Blocked on Cactus, Sugar Cane, Nether Wart</td>
-      <td><strong>Universal bone-meal</strong> applies to all cultivated flora</td>
+      <td><strong>Bone Meal Flora</strong></td>
+      <td>Excludes Cactus, Sugar Cane, Wart</td>
+      <td>Works across Sugar Cane, Cactus, Nether Wart, Cocoa, Vines</td>
     </tr>
     <tr>
-      <td><strong>Rainstorm Growth</strong></td>
-      <td>Standard random tick rate</td>
-      <td><strong>Accelerated growth stages</strong> during rainfall</td>
-    </tr>
-    <tr>
-      <td><strong>Soil Cultivation</strong></td>
-      <td>Requires grass spread or Silk Touch</td>
-      <td><strong>Right-click dirt with seeds</strong> to cultivate fresh grass</td>
+      <td><strong>Dirt Conversion</strong></td>
+      <td>Grass spread / Silk Touch</td>
+      <td>Right-click dirt with <code>#minecraft:chicken_food</code> seeds</td>
     </tr>
   </tbody>
 </table>
 <hr>
-<h2>🚀 In-Game Commands &amp; Quick Start</h2>
-<p>Agrarian Reform parameters are native GameRules accessible via standard Minecraft commands:</p>
-<pre><code># Query current water source irrigation radius
-/gamerule agrarian_reform:hydration_source_range
-
-# Expand water source irrigation to 12 blocks
-/gamerule agrarian_reform:hydration_source_range 12
-
-# Enable 100% player farmland trample immunity
+<h2>Configuration &amp; Native GameRules</h2>
+<blockquote><p><strong>Config vs. In-Game GameRules:</strong> <code>config/agrarian-reform.json</code> defines defaults for newly created worlds. In existing worlds, adjust settings live via the <strong>Edit Game Rules</strong> screen or vanilla <code>/gamerule</code>.</p></blockquote>
+<p>Example <code>/gamerule</code> commands:</p>
+<pre><code>/gamerule agrarian_reform:hydration_source_range 12
 /gamerule agrarian_reform:total_trample_immunity true
-/gamerule agrarian_reform:trample_immunity_players_only true
-
-# Set global crop growth speed to 150% (1.5x)
 /gamerule agrarian_reform:global_growth_multiplier 150
-
-# Freeze growth for sugar cane completely (-1 = 0%)
 /gamerule agrarian_reform:growth_minecraft_sugar_cane -1</code></pre>
-<p>All modifications made via <code>/gamerule</code> take effect immediately without requiring a game restart.</p>
-<hr>
-<h2>⚙️ Configuration (Native GameRules)</h2>
-<blockquote><p><strong>💡 Config vs. In-Game GameRules:</strong> The global configuration file (<code>config/agrarian-reform.json</code>) defines template default values for newly created worlds. In existing worlds, change settings in-game via the <strong>Edit Game Rules</strong> UI screen or the <code>/gamerule</code> command.</p></blockquote>
 <table>
   <thead>
     <tr>
       <th>GameRule Name</th>
       <th>Type</th>
       <th>Default</th>
-      <th>Valid Range</th>
+      <th>Native Range (YACL GUI Cap)</th>
       <th>Description</th>
     </tr>
   </thead>
@@ -163,148 +130,133 @@
       <td><code>agrarian_reform:hydration_source_range</code></td>
       <td><code>Integer</code></td>
       <td><code>8</code></td>
-      <td><code>0</code> to <code>32</code></td>
-      <td>Block radius a still water source hydrates farmland (Chebyshev distance).</td>
+      <td>Unbounded (<code>0–32</code> YACL)</td>
+      <td>Still water farmland hydration radius.</td>
     </tr>
     <tr>
       <td><code>agrarian_reform:hydration_flowing_range</code></td>
       <td><code>Integer</code></td>
       <td><code>4</code></td>
-      <td><code>0</code> to <code>32</code></td>
-      <td>Block radius flowing water provides capillary hydration.</td>
+      <td>Unbounded (<code>0–32</code> YACL)</td>
+      <td>Flowing water hydration radius.</td>
     </tr>
     <tr>
       <td><code>agrarian_reform:pure_water_hydration_only</code></td>
       <td><code>Boolean</code></td>
       <td><code>false</code></td>
-      <td><code>true / false</code></td>
-      <td>Restricts hydration strictly to pure vanilla water blocks.</td>
+      <td><code>true</code> / <code>false</code></td>
+      <td>Restricts hydration to vanilla water blocks only.</td>
     </tr>
     <tr>
       <td><code>agrarian_reform:growth_biodiversity_bonus</code></td>
       <td><code>Boolean</code></td>
       <td><code>true</code></td>
-      <td><code>true / false</code></td>
-      <td>Grants +10% growth speed bonus when different crops are planted adjacently.</td>
+      <td><code>true</code> / <code>false</code></td>
+      <td>Adds <code>+10%</code> growth probability near distinct crop types.</td>
     </tr>
     <tr>
       <td><code>agrarian_reform:rain_growth_acceleration</code></td>
       <td><code>Integer</code></td>
       <td><code>1</code></td>
-      <td><code>0</code> to <code>10</code></td>
-      <td>Extra growth stages awarded to sky-exposed crops during rainstorms.</td>
+      <td>Unbounded (<code>0–10</code> YACL)</td>
+      <td>Bonus growth stages for sky-exposed crops in rain.</td>
     </tr>
     <tr>
       <td><code>agrarian_reform:total_trample_immunity</code></td>
       <td><code>Boolean</code></td>
       <td><code>false</code></td>
-      <td><code>true / false</code></td>
-      <td>100% protection against farmland trample destruction from entities.</td>
+      <td><code>true</code> / <code>false</code></td>
+      <td>Prevents farmland trampling across entities.</td>
     </tr>
     <tr>
       <td><code>agrarian_reform:trample_immunity_players_only</code></td>
       <td><code>Boolean</code></td>
       <td><code>false</code></td>
-      <td><code>true / false</code></td>
-      <td>Restricts trample protection to players and tamed pets.</td>
+      <td><code>true</code> / <code>false</code></td>
+      <td>Restricts trample protection to players and pets.</td>
     </tr>
     <tr>
       <td><code>agrarian_reform:always_wet_farmland</code></td>
       <td><code>Boolean</code></td>
       <td><code>false</code></td>
-      <td><code>true / false</code></td>
-      <td>Forces all farmland to maintain moisture level 7 without water blocks.</td>
+      <td><code>true</code> / <code>false</code></td>
+      <td>Keeps farmland hydrated without nearby water.</td>
     </tr>
     <tr>
       <td><code>agrarian_reform:seeds_grow_grass</code></td>
       <td><code>Boolean</code></td>
       <td><code>true</code></td>
-      <td><code>true / false</code></td>
-      <td>Allows right-clicking dirt with chicken-food seeds to create grass blocks.</td>
+      <td><code>true</code> / <code>false</code></td>
+      <td>Enables dirt-to-grass conversion with seeds.</td>
     </tr>
     <tr>
       <td><code>agrarian_reform:right_click_harvest</code></td>
       <td><code>Boolean</code></td>
       <td><code>true</code></td>
-      <td><code>true / false</code></td>
-      <td>Enables one-click harvest and auto-replant on mature crops.</td>
+      <td><code>true</code> / <code>false</code></td>
+      <td>Enables one-click harvest and auto-replant.</td>
     </tr>
     <tr>
       <td><code>agrarian_reform:universal_bonemeal</code></td>
       <td><code>Boolean</code></td>
       <td><code>true</code></td>
-      <td><code>true / false</code></td>
-      <td>Allows bone-meal acceleration on Cactus, Sugar Cane, Nether Wart, Cocoa, and Vines.</td>
+      <td><code>true</code> / <code>false</code></td>
+      <td>Allows bone meal on Cactus, Sugar Cane, Wart, Cocoa, Vines.</td>
     </tr>
     <tr>
       <td><code>agrarian_reform:global_growth_multiplier</code></td>
       <td><code>Integer</code></td>
       <td><code>100</code></td>
-      <td><code>0</code> to <code>2147483647</code></td>
-      <td>Global crop growth speed percentage (100 = 1x vanilla).</td>
+      <td>Unbounded (<code>0–10000</code> YACL)</td>
+      <td>Global crop growth speed percentage (<code>100</code> = <code>1x</code>).</td>
     </tr>
     <tr>
       <td><code>agrarian_reform:ambient_crop_rustle</code></td>
       <td><code>Boolean</code></td>
       <td><code>true</code></td>
-      <td><code>true / false</code></td>
-      <td>Subtle ambient audio feedback when brushing through mature crops.</td>
+      <td><code>true</code> / <code>false</code></td>
+      <td>Enables brush audio feedback on mature crops.</td>
     </tr>
     <tr>
       <td><code>agrarian_reform:ambient_vitality_particles</code></td>
       <td><code>Boolean</code></td>
       <td><code>true</code></td>
-      <td><code>true / false</code></td>
-      <td>Emits green sparkle particles when crops advance a growth stage.</td>
+      <td><code>true</code> / <code>false</code></td>
+      <td>Emits green sparkle cues when crops grow.</td>
+    </tr>
+    <tr>
+      <td><code>agrarian_reform:debug_mode</code></td>
+      <td><code>Boolean</code></td>
+      <td><code>false</code></td>
+      <td><code>true</code> / <code>false</code></td>
+      <td>Enables per-feature diagnostic logs.</td>
+    </tr>
+    <tr>
+      <td><code>agrarian_reform:growth_&lt;ns&gt;_&lt;path&gt;</code></td>
+      <td><code>Integer</code></td>
+      <td><code>0</code></td>
+      <td>Per-crop dynamic rule</td>
+      <td>Multiplies specific crop growth (<code>0</code> = global, <code>-1</code> = freeze).</td>
     </tr>
   </tbody>
 </table>
 <hr>
-<h2>📖 In-Depth How-To &amp; Gameplay Playbook</h2>
-<h3>1. Drop-In Setup &amp; Baseline Initialization</h3>
+<h2>Operational Playbook</h2>
 <ol>
-  <li>Place <code>agrarian-reform-*.jar</code> along with <strong>Fabric API</strong> and <strong>Dasik Library</strong> into your <code>mods</code> folder.</li>
-  <li>Launch Minecraft. The mod automatically generates <code>config/agrarian-reform.json</code> populated with recommended pastoral defaults.</li>
+  <li><strong>Install:</strong> Place <code>agrarian-reform-*.jar</code> with <strong>Fabric API</strong> and <strong>Dasik Library</strong> into your <code>mods/</code> folder.</li>
+  <li><strong>Design Wider Fields:</strong> With <code>hydration_source_range = 8</code>, a single water source covers a <code>17x17</code> field, and <code>4</code>-block stream irrigation supports natural hillside terraces.</li>
+  <li><strong>Alternate Crop Rows:</strong> Plant alternating crops side-by-side (e.g., Wheat next to Carrots and Potatoes) to trigger the <code>+10%</code> polyculture bonus.</li>
+  <li><strong>Right-Click with Fortune:</strong> Harvest mature crops with a Fortune tool to boost drops without tool wear.</li>
+  <li><strong>Protect Fields:</strong> Equip Leather / Feather Falling boots or enable <code>total_trample_immunity</code> via <code>/gamerule</code>.</li>
 </ol>
-<h3>2. Crafting Expansive Natural Terrace Farms</h3>
-<ul>
-  <li>Because water source blocks hydrate up to <strong>8 blocks away</strong>, you no longer need a water hole every 4 blocks. Place a single central pond or water well to hydrate an expansive <strong>17x17 field</strong>!</li>
-  <li>Use winding streams and canals: flowing water hydrates 4 blocks outwards, allowing picturesque hillside terraces with zero artificial water grids.</li>
-</ul>
-<h3>3. Mastering Polyculture &amp; Companion Planting</h3>
-<ul>
-  <li>Alternate your crop rows (e.g. Wheat &rarr; Carrot &rarr; Potato &rarr; Beetroot). Adjacent different crop types trigger the <strong>+10% biodiversity growth bonus</strong>.</li>
-  <li>Watch for gentle green vitality sparkles (<code>ambient_vitality_particles</code>): these confirm your crops are thriving and benefiting from companion planting.</li>
-</ul>
-<h3>4. Right-Click Harvesting &amp; Field Management</h3>
-<ul>
-  <li>Simply right-click any fully grown crop with an empty hand or tool. Drops will scatter naturally around your feet, and the crop will automatically reset to seed stage at age 0.</li>
-  <li>Hold a Fortune III tool while right-clicking to safely multiply potato, carrot, or seed yields without taking tool wear.</li>
-</ul>
-<h3>5. Managing Trample &amp; Animal Grazing</h3>
-<ul>
-  <li>Wear leather boots or any boots with Feather Falling to safely walk and jump on your fields without damaging crops.</li>
-  <li>If you frequently walk across your fields or build farmsteads near villages, run <code>/gamerule agrarian_reform:total_trample_immunity true</code> to keep your soil permanently tilled.</li>
-  <li>For balanced immersion, enable <code>trample_immunity_players_only true</code> so you can jump on your own crops while wild animals are still discouraged from trampling them.</li>
-</ul>
 <hr>
-<h2>☕ Support</h2>
-<p>If you enjoy <strong>Agrarian Reform</strong> and the <strong>Vanilla Outsider Collection</strong>, consider fueling future updates!</p>
+<h2>Support &amp; Credits</h2>
 <p align="center">
   <a href="https://ko-fi.com/dasikigaijin/tip"><img src="https://img.shields.io/badge/Ko--fi-Support%20Me-FF5E5B?style=for-the-badge&amp;logo=ko-fi&amp;logoColor=white" alt="Ko-fi"></a>
   <a href="https://sociabuzz.com/dasikigaijin/tribe"><img src="https://img.shields.io/badge/SocioBuzz-Local_Support-7BB32E?style=for-the-badge" alt="SocioBuzz"></a>
   <a href="https://saweria.co/DasikIgaijinn"><img src="https://img.shields.io/badge/Saweria-Local_Support-FFA500?style=for-the-badge" alt="Saweria"></a>
 </p>
-<blockquote><p><strong>🇮🇩 Indonesian Users:</strong> SocioBuzz and Saweria support local payment methods (Gopay, OVO, Dana, etc.) if you want to support me without using PayPal/Ko-fi!</p></blockquote>
-<h3>💬 Join the Community &amp; Get Support</h3>
-<p>Looking for help, want to test early beta builds, or vote on upcoming features? Join the official Discord community!</p>
-<p align="center">
-  <a href="https://discord.gg/EV99bgAFqb">
-    <img src="https://img.shields.io/badge/💬_Discord-Join_Community-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Join Official Discord">
-  </a>
-</p>
-<hr>
-<h2>📜 Credits &amp; Modpack Permissions</h2>
+<blockquote><p><strong>Indonesian Users:</strong> SocioBuzz and Saweria support local payment methods (Gopay, OVO, Dana, etc.) if you want to support me without using PayPal or Ko-fi.</p></blockquote>
 <table>
   <thead>
     <tr>
@@ -327,28 +279,16 @@
     </tr>
     <tr>
       <td><strong>License</strong></td>
-      <td><a href="https://rifaditya.github.io/DSRL/">Dasik Source-on-Request License (DSRL v1.0)</a></td>
+      <td><a href="https://rifaditya.github.io/DSRL/license.html">Dasik Source-on-Request License (DSRL v1.0)</a></td>
     </tr>
     <tr>
-      <td><strong>Source Code</strong></td>
-      <td>Available on direct request via <a href="https://discord.gg/EV99bgAFqb">Discord</a> or email (<code>dasikigaijinn.dev@gmail.com</code>)</td>
-    </tr>
-    <tr>
-      <td><strong>Issue Tracker</strong></td>
-      <td><a href="https://discord.gg/EV99bgAFqb">Discord Support</a></td>
-    </tr>
-    <tr>
-      <td><strong>Documentation / Wiki</strong></td>
-      <td><a href="https://dasik-mc-studio.pages.dev/vanilla-outsider-agrarian-reform/">Web Documentation Portal</a></td>
+      <td><strong>Documentation</strong></td>
+      <td><a href="https://dasik-mc-studio.pages.dev/vanilla-outsider-agrarian-reform/">Official Studio Docs</a></td>
     </tr>
   </tbody>
 </table>
-<blockquote><p><strong>📦 Modpack Permissions &amp; Distribution:</strong><br> You are fully welcome to include this mod in any modpack on any platform! However, the mod file must be downloaded directly through official distribution channels (<strong>Modrinth</strong> or <strong>CurseForge</strong>). Re-uploading, mirroring, or redistributing the original mod JAR to third-party mirror sites, scraper portals, or unauthorized launchers is strictly prohibited. <br><br> <strong>⚖️ License &amp; Fork Guidelines (No Zero-Change Re-uploads):</strong><br> This project is open-source under <a href="https://rifaditya.github.io/DSRL/"><strong>DSRL v1.0</strong></a>. You are fully encouraged to inspect the code, learn from it, and fork the repository to create genuine modifications, substantial feature expansions, or community ports—provided your project remains open-source under <strong>DSRL v1.0</strong> with proper attribution.<br> <strong>However, straight 1:1 re-uploads, clone forks with no meaningful functional changes, or re-publishing identical builds under different project names (e.g. to farm downloads or rewards) are strictly forbidden.</strong></p></blockquote>
+<blockquote><p><strong>Modpack Permissions &amp; Distribution:</strong><br> You are welcome to include this mod in any modpack on active official platforms. However, the mod file must be downloaded directly through official distribution channels (<strong>Modrinth</strong> or <strong>CurseForge</strong>). Re-uploading, mirroring, or redistributing the original mod JAR to third-party mirror sites, scraper portals, or unauthorized launchers is prohibited. <br><br> <strong>License &amp; Fork Guidelines (DSRL v1.0):</strong><br> This project is licensed under <a href="https://rifaditya.github.io/DSRL/license.html"><strong>DSRL v1.0</strong></a>. Substantial forks or community ports must credit Dasik (Rifaditya), remain under <strong>DSRL v1.0</strong>, and use a distinct name, ID, and icon.<br> <strong>Zero-change 1:1 re-uploads or clone forks without meaningful functional changes are not permitted.</strong></p></blockquote>
 <hr>
-<div align="center">
-
-<strong>Made with ❤️ for the Minecraft community</strong>
-
-*Part of the Vanilla Outsider Collection*
-
-</div>
+<p align="center">
+  <strong>Made for the Minecraft community</strong><br>
+  <em>Part of the Vanilla Outsider Collection</em><br><em>Last updated: December 9, 2026</em><br><em>Description last updated: December 9, 2026</em></p>

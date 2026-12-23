@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.15-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
     id 'maven-publish'
 }
 
@@ -75,6 +75,16 @@ jar {
     from("LICENSE") {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
+    manifest {
+        attributes(
+            'Implementation-Title': project.archives_base_name,
+            'Implementation-Version': project.mod_version,
+            'Implementation-Vendor': 'Dasik (Rifaditya)',
+            'X-Origin-Author': 'Dasik (Rifaditya)',
+            'X-Origin-Repository': 'https://github.com/Rifaditya',
+            'X-Origin-License': 'DSRL v1.0'
+        )
+    }
 }
 
 afterEvaluate {
@@ -91,7 +101,7 @@ afterEvaluate {
                 }
                 if (jarFile.exists()) {
                     // 1. Central Outer Archive (MC 26.3)
-                    def archiveDir = file("../../Archive Jar of all versions/MC 26.3")
+                    def archiveDir = file("../../Archive Jar of all versions/MC 26.4.1")
                     if (!archiveDir.exists()) {
                         archiveDir.mkdirs()
                     }
@@ -103,8 +113,8 @@ afterEvaluate {
 
                     // 2. Modrinth Profile Sync (if directory exists)
                     def profilePaths = [
-                        "C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/26.3/mods",
-                        "C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/Fabric 26.3/mods"
+                        "C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/26.4.1/mods",
+                        "C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/Fabric 26.4.1/mods"
                     ]
                     profilePaths.each { p ->
                         def modrinthProfileMods = file(p)

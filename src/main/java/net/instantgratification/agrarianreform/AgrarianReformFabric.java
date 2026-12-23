@@ -23,7 +23,7 @@ import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -196,8 +196,9 @@ public class AgrarianReformFabric implements ModInitializer {
                         }
                     }
 
-                    SoundType soundType = state.getSoundType();
-                    level.playSound(null, pos, soundType.getBreakSound(), SoundSource.BLOCKS, (soundType.getVolume() + 1.0f) / 2.0f, soundType.getPitch() * 0.8f);
+                    BlockSoundSet soundSet = state.getSounds(level);
+                    soundSet.breakSound().ifPresent(sound ->
+                            level.playSound(null, pos, sound, SoundSource.BLOCKS, (soundSet.volume() + 1.0f) / 2.0f, soundSet.pitch() * 0.8f));
                     // Verified against: LivingEntity.java (26.3)
                     player.swing(hand, SwingAnimation.DEFAULT, true);
                 }
@@ -250,8 +251,9 @@ public class AgrarianReformFabric implements ModInitializer {
                 }
 
                 // Play crop harvest break sound
-                SoundType soundType = state.getSoundType();
-                level.playSound(null, pos, soundType.getBreakSound(), SoundSource.BLOCKS, (soundType.getVolume() + 1.0f) / 2.0f, soundType.getPitch() * 0.8f);
+                BlockSoundSet soundSet = state.getSounds(level);
+                soundSet.breakSound().ifPresent(sound ->
+                        level.playSound(null, pos, sound, SoundSource.BLOCKS, (soundSet.volume() + 1.0f) / 2.0f, soundSet.pitch() * 0.8f));
 
                 // Swing player hand
                 // Verified against: LivingEntity.java (26.3)

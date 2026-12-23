@@ -216,7 +216,8 @@ public class GrowthHelper {
                 if (motion > 0.01D) {
                     float pitch = 0.8F + serverLevel.getRandom().nextFloat() * 0.4F;
                     float volume = 0.2F + serverLevel.getRandom().nextFloat() * 0.1F;
-                    serverLevel.playSound(null, pos, SoundEvents.GRASS_HIT, SoundSource.BLOCKS, volume, pitch);
+                    net.minecraft.sounds.SoundEvents.GRASS.hitSound().ifPresent(sound ->
+                            serverLevel.playSound(null, pos, sound, SoundSource.BLOCKS, volume, pitch));
                 }
             }
         }

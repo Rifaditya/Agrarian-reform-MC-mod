@@ -1,35 +1,12 @@
-# 📋 Agrarian Reform Release Queue & Backlog (MC 26.3)
+# Release Queue — Agrarian Reform (`MC 26.4.1`)
 
-This file tracks which built versions (from `/Archive/builds/`) have been uploaded to Modrinth/CurseForge.
+- **Target Anchor**: `MC 26.4.1` (`>=26.4- <26.5-`)
+- **Modrinth ID**: `nqQyDogh` | **CurseForge ID**: `1512657`
 
-## 🚀 Published & Backlog Queue
-
-- [ ] **`2.2.32+26.3`** (2026-12-20) - Fix ContinuumData 72-real-hour retention window (5,184,000 ticks), add 50,000-chunk oldest-first cap, switch to Long2LongOpenHashMap, and warn on odd-length packed arrays [BL-AR-015].
-- [ ] **`2.2.31+26.3`** (2026-12-19) - Prevent submerged dirt-to-grass conversion and add #agrarian_reform:grass_seed_blacklist exclusion tag [BL-AR-014].
-- [ ] **`2.2.30+26.3`** (2026-12-10) - Replace O(n^2) Codec.unboundedMap in ContinuumData with O(n) packed codec and legacy migration [BL-AR-013].
-- [ ] **`2.2.29+26.3`** (2026-10-30) - Purge redundant @Unique annotations on injector methods across all mixin classes [BL-AR-009].
-- [SUPERSEDED] **`2.2.28+26.3`** (2026-10-25) - Migrate client config GUI to UniversalConfigScreen with Ko-fi & Discord support buttons and singleplayer GameRule sync.
-- [SUPERSEDED] **`2.2.27+26.3`** (2026-10-13) - Fix right-click harvest LivingEntity.swing crash on MC 26.3, purge ModVersionGuard, and adopt 5-Pillar verification harness.
-- [ ] **`2.2.26+26.3`** (2026-09-28) - Multi-era parity alignment.
-- [x] **`2.2.25+26.3`** (2026-09-19) - Maintenance update and toolchain polish.
-- [x] **`2.2.24+26.3`** (2026-09-05) - Ko-fi support banner & translation cleanup.
-- [x] **`2.2.23+26.3`** (2026-09-05) - YACL v3 configuration GUI refinement.
-- [x] **`2.2.22+26.3`** (2026-09-05) - Forward compatibility and version guard.
-- [x] **`2.2.21+26.3`** (2026-09-05) - Multi-category Ko-fi support & config UI polish.
-- [x] **`2.2.20+26.3`** (2026-09-05) - Ko-fi creator support button in YACL configuration screen.
-- [x] **`2.2.19+26.3`** (2026-08-25) - German localization for GameRules and config screens.
-- [x] **`2.2.18+26.3`** (2026-08-25) - Headless automated unit test suite.
-- [x] **`2.2.17+26.3`** (2026-08-25) - YACL / ModMenu GUI configuration with dynamic crop tab.
-- [x] **`2.2.16+26.3`** (2026-08-25) - Per-feature debug logging and diagnostics.
-- [x] **`2.2.15+26.3`** (2026-08-25) - 6D interaction guard for UseBlockCallback.
-- [x] **`2.2.14+26.3`** (2026-08-25) - Continuum crop scaling.
-- [x] **`2.2.13+26.3`** (2026-08-25) - Continuum timestamp pruning.
-- [x] **`2.2.12+26.3`** (SUPERSEDED) (2026-08-24) - Continuum sub-chunk palette skipping.
-- [x] **`2.2.11+26.3`** (2026-08-24) - Soft-step equipment and tag optimization.
-- [x] **`2.2.10+26.3`** (2026-08-24) - Trample immunity entity gating.
-- [x] **`2.2.9+26.3`** (2026-08-24) - Concentric farmland hydration sweep.
-- [x] **`2.2.8+26.3`** (2026-08-24) - Real-time ticking integration with O(1) cache.
-- [x] **`2.2.7+26.3`** (2026-08-24) - Lifecycle integration and dirty persistence.
-- [x] **`2.2.6+26.3`** (2026-08-24) - Dynamic crop rules & O(1) cache.
-- [x] **`2.2.5+26.3`** (2026-08-24) - Configuration schema V2 with dynamic crop tracking.
-- [x] **`2.2.4+26.3`** (2026-08-24) - Initial Minecraft 26.3 port.
+| Version | Loader | Status | Notes |
+| :--- | :--- | :---: | :--- |
+| `2.2.32+26.4.1` | Fabric | `[ ]` Queued | ContinuumData 72h retention, 50k cap & fastutil map + Anchor 7 (`26.4.1`) port (`BL-AR-010`). |
+| `2.2.31+26.4.1` | Fabric | `[ ]` Queued | Backfill from `e776fd5`: Guard submerged dirt grass conversion & blacklist tag (`BL-AR-014`). |
+| `2.2.30+26.4.1` | Fabric | `[ ]` Queued | Backfill from `e39fced`: O(n) ContinuumData codec and legacy migration (`BL-AR-013`). |
+| `2.2.29+26.4.1` | Fabric | `[ ]` Queued | Backfill from `d108527`: Purge redundant `@Unique` on injector methods (`BL-AR-009`). |
+| `2.2.26+26.4.1` | Fabric | `[ ]` Queued | Backfill from `04b4643`: Multi-era parity alignment (`2.2.27`/`2.2.28` skipped as `[SUPERSEDED]`). |
